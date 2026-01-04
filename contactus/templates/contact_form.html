@@ -1,0 +1,27 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h1>{{ action }} Contact Message</h1>
+    <form method="post" action="" style="max-width: 500px;">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.name.id_for_label }}" style="display: block; margin-bottom: 5px;">Name</label>
+            {{ form.name }}
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.email.id_for_label }}" style="display: block; margin-bottom: 5px;">Email</label>
+            {{ form.email }}
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.subject.id_for_label }}" style="display: block; margin-bottom: 5px;">Subject</label>
+            {{ form.subject }}
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.message.id_for_label }}" style="display: block; margin-bottom: 5px;">Message</label>
+            {{ form.message }}
+        </div>
+        <button type="submit" style="padding: 8px 16px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">{{ action }}</button>
+        <a href="{% url 'contact_list' %}" style="padding: 8px 16px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-left: 5px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

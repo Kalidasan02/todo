@@ -1,0 +1,38 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Contact Messages</h1>
+    <a href="{% url 'contact_create' %}" class="btn btn-success mb-3">Add New Message</a>
+    
+    {% if contacts %}
+    <table class="table table-striped" border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Name</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Email</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Subject</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Date</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ contact.name }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ contact.email }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ contact.subject }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">{{ contact.created_at|date:"Y-m-d H:i" }}</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <a href="{% url 'contact_detail' pk=contact.id %}" style="margin-right: 5px;">View</a>
+                    <a href="{% url 'contact_update' pk=contact.id %}" style="margin-right: 5px;">Edit</a>
+                    <a href="{% url 'contact_delete' pk=contact.id %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No contact messages yet. <a href="{% url 'contact_create' %}">Create one</a></p>
+    {% endif %}
+</div>
+{% endblock %}

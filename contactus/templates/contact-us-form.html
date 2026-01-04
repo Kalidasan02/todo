@@ -1,0 +1,17 @@
+{% extends 'layout/app-layout.html'%}
+{% block content %}
+    <h1>Contact Us Form</h1>
+    <p>Please fill out the form below to send us a message</p>
+    <form method="post" action="">
+        {% csrf_token %}
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+        <label>Subject:</label><br>
+        <input type="text" name="subject" required><br><br>
+        <label>Message:</label><br>
+        <textarea name="message" rows="5" required></textarea><br><br>
+        <input type="submit" value="Send">
+    </form>
+{% endblock %}

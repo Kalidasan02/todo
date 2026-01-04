@@ -1,0 +1,17 @@
+{% extends 'layout/app-layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Contact Details</h1>
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 4px; max-width: 600px;">
+        <h3>{{ contact.name }}</h3>
+        <p><strong>Email:</strong> <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+        <p><strong>Subject:</strong> {{ contact.subject }}</p>
+        <p><strong>Message:</strong></p>
+        <p style="background-color: #f9f9f9; padding: 10px; border-radius: 4px;">{{ contact.message }}</p>
+        <p><small style="color: #666;">Sent on: {{ contact.created_at|date:"Y-m-d H:i:s" }}</small></p>
+        <a href="{% url 'contact_update' pk=contact.id %}" style="padding: 8px 16px; background-color: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 5px;">Edit</a>
+        <a href="{% url 'contact_delete' pk=contact.id %}" style="padding: 8px 16px; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-right: 5px;">Delete</a>
+        <a href="{% url 'contact_list' %}" style="padding: 8px 16px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block;">Back to List</a>
+    </div>
+</div>
+{% endblock %}
